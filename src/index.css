@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --color-paper: #edf0f3;
+  --color-card: #fbfcfd;
+  --color-ink: #16222e;
+  --color-muted: #5b6b7a;
+  --color-line: #cbd3db;
+  --color-brand: #0e5c63;
+  --color-brand-dark: #0a4449;
+  --color-amber: #b8741a;
+  --color-danger: #a52a2a;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-serif; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer bg-brand text-white hover:bg-brand-dark; }
+  .btn-outline { @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border border-line bg-card text-ink hover:bg-white; }
+  .btn-danger { @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border border-danger text-danger bg-card hover:bg-danger hover:text-white; }
+  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm; }
+  .label { @apply mb-1 block text-sm font-medium; }
+}
